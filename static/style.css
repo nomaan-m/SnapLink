@@ -1,0 +1,308 @@
+/* Google Font */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+
+/* Reset */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   Body
+========================= */
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f172a;
+    color: white;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   Navbar
+========================= */
+
+#navbar{
+    width: 100%;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo h1{
+    color: #38bdf8;
+    font-size: 2rem;
+}
+
+
+/* =========================
+   Hero
+========================= */
+
+#hero{
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+#hero-title{
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+}
+
+#hero-text{
+    color: #cbd5e1;
+    font-size: 1.1rem;
+}
+
+
+/* =========================
+   Card
+========================= */
+
+.card{
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 40px;
+
+    background-color: #1e293b;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label{
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.input-group input{
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 1rem;
+
+    background-color: #334155;
+
+    color: white;
+}
+
+.input-group input::placeholder{
+    color: #94a3b8;
+}
+
+
+/* =========================
+   Buttons
+========================= */
+
+#short-btn,
+#copy-btn{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #22c55e;
+
+    color: white;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#short-btn:hover,
+#copy-btn:hover{
+
+    background-color: #16a34a;
+
+}
+
+
+/* =========================
+   Result
+========================= */
+
+#status{
+
+    color: #22c55e;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+#result {
+    display: none;
+}
+
+.result-box{
+
+    margin-bottom: 20px;
+}
+
+.result-box label{
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 500;
+}
+
+.result-box p{
+
+    background-color: #334155;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    word-break: break-all;
+}
+
+
+/* =========================
+   History
+========================= */
+
+#history{
+
+    width: 90%;
+
+    max-width: 900px;
+
+    margin: auto;
+
+    margin-bottom: 50px;
+}
+
+#history h2{
+
+    margin-bottom: 20px;
+}
+
+#link-table{
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background-color: #1e293b;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+#link-table th{
+
+    background-color: #2563eb;
+
+    padding: 15px;
+}
+
+#link-table td{
+
+    padding: 15px;
+
+    text-align: center;
+
+    border-top: 1px solid #334155;
+}
+
+
+/* =========================
+   Footer
+========================= */
+
+footer{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 80px;
+
+    background-color: #111827;
+}
+
+footer a{
+
+    color: #38bdf8;
+
+    text-decoration: none;
+}
+
+footer a:hover{
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media(max-width:768px){
+
+    #navbar{
+
+        padding:20px;
+    }
+
+    #hero-title{
+
+        font-size:2rem;
+    }
+
+    footer{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+        padding:25px;
+    }
+
+}
+

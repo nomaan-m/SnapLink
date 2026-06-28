@@ -1,0 +1,222 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SnapLink</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- ==================== Header ==================== -->
+
+    <header>
+
+        <nav id="navbar">
+
+            <div id="logo">
+
+                <h1>SnapLink</h1>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==================== Hero ==================== -->
+
+    <main>
+
+        <section id="hero">
+
+            <h1 id="hero-title">
+                Shorten Long URLs Instantly
+            </h1>
+
+            <p id="hero-text">
+                Convert long URLs into short, shareable links in seconds.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================= URL Card ================= -->
+
+        <section id="features">
+
+            <div class="card">
+
+                <form id="url-form" method="POST" action="/">
+                    {% csrf_token %}
+
+                    <div class="input-group">
+
+                        <label for="long-url">
+                            Long URL
+                        </label>
+
+                        <input type="url" id="long-url" placeholder="Paste your long URL here" required name="long_url">
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="alias">
+                            Custom Alias (Optional)
+                        </label>
+
+                        <input type="text" id="alias" name="alias" placeholder="Enter custom alias">
+
+                    </div>
+
+                    {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                    {% endif %}
+
+
+                    <button id="short-btn" type="submit">
+                        Shorten URL
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= Result ================= -->
+
+        <section id="result" {% if short_url %} style="display: block;" {% endif %}>
+
+            <div class="card">
+
+                <h3 id="status">
+                    URL Shortened Successfully
+                </h3>
+
+
+                <div class="result-box">
+
+                    <label>
+                        Original URL
+                    </label>
+
+                    <p id="original-url">
+                        {{ original_url }}
+                    </p>
+
+                </div>
+
+
+                <div class="result-box">
+
+                    <label>
+                        Short URL
+                    </label>
+
+                    <p id="short-url">{{ short_url }}</p>
+
+                </div>
+
+
+                <button id="copy-btn">
+                    Copy
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= History ================= -->
+
+        <section id="history">
+
+            <h2>
+                Recent Links
+            </h2>
+
+
+            <table id="link-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Original URL</th>
+
+                        <th>Short URL</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for link in links %}
+
+                    <tr>
+                        <td>{{link.original_url}}</td>
+
+                        <td>{{ request.scheme }}://{{ request.get_host }}/{{ link.short_code }}</td>
+
+                        <td>{{ link.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="3">
+                            No shortened URLs yet.
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ================= Footer ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 SnapLink
+        </p>
+
+        <a href="https://github.com/nomaan-m" target="_blank" rel="noopener noreferrer">
+            GitHub
+        </a>
+
+    </footer>
+
+
+    <script src="{% static 'script.js' %}"></script>
+
+</body>
+
+</html>
